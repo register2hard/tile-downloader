@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8" />
+    <title>谷歌地图</title>
+    <style>
+        html, body, .map{
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+        #message {
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<div id="gmap" class="map"></div>
+<div id="message">谷歌地图请自备梯子</div>
+<script type="text/javascript" src="/utils/jquery-2.2.4/jquery.min.js"></script>
+<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?v=3.32&key=AIzaSyBVMVToDKxw5f-6MKjIHEbV_TxH-fmvmIg&libraries=drawing,places"></script>
+<script type="text/javascript" src="/utils/map/gmap/textUtil.js"></script>
+<script type="text/javascript" src="/assets/js/map/gmap.js"></script>
+</body>
+</html>

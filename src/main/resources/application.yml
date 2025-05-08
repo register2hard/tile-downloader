@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: tile-downloader
+  autoconfigure:
+    exclude:
+      # 如果开启mongodb存储，则删除该配置
+      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/tiles
+  h2:
+    console:
+      # h2控制台: http://localhost:8080/h2-console
+      enabled: true
+  jpa:
+    show-sql: false # 开发调试时用
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
+  datasource:
+    hikari:
+      driver-class-name: org.h2.Driver
+      # 自1.4版本后默认开启MVCC,无需配置MVCC=TRUE
+      jdbc-url: "jdbc:h2:file:~/h2/tile-downloader/tile;USER=root;PASSWORD=hc123;MODE=MySQL;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE;AUTO_RECONNECT=TRUE"
+      username: root
+      password: hc123
+      minimum-idle: 2
+      maximum-pool-size: 200
+
+server:
+  port: 8080
+  tomcat:
+    uri-encoding: UTF-8
+  servlet:
+    context-path: /
+
+custom:
+  downloader:
+    taskLimit: 5 # 下载任务数量限制
+    threadPoolSize: 50 # 后台下载瓦片线程数量, 现在个人电脑配置50基本没压力
+    storeType: FILE # 存储方式，(FILE:本地存储, MONGODB:mongodb存储), 默认FILE
+  amap:
+    tileUrl: "http://wprd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scl=1&style=7&x=%s&y=%s&z=%s"
+  bmap:
+    # scaler: 1标清 2高清
+    tileUrl: "https://maponline3.bdimg.com/tile/?qt=vtile&x=%s&y=%s&z=%s&styles=pl&scaler=1&udt=20250422&from=jsapi3_0"
+  gmap:
+    tileUrl: "http://mt2.google.cn/vt/lyrs=m&scale=2&hl=zh-CN&gl=cn&x=%s&y=%s&z=%s"
