@@ -291,6 +291,14 @@ public class DownloadManager implements ApplicationRunner {
                             if (task.getState() == TaskState.PAUSE.getState()) {
                                 return;
                             }
+                            if (z == firstZoom && x == firstX && y == firstY) {
+                                // 第一个瓦片在项目重启后，存在重复下载的情况，故可能导致重复计数，从而和总数不一致
+                                // 判断第一个瓦片是否已经下载过了（无论成功或失败），如果下载过了，则跳过
+                                if (process.getSuccess() + process.getFail()
+                                        == MapTileUtil.calTileCount(task.getRanges().get(z), range.getStartX(), range.getStartY(), x, y)) {
+                                    continue;
+                                }
+                            }
                             downloadProcessService.downloadTile(task, process, x, y, z);
 
                             long remain = process.getTotal() - process.getFail() - process.getSuccess();
